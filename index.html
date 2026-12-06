@@ -1,3 +1,15 @@
+Analyzed kasset_digital_logo.png
+Analyzed index.html:L60-120
+Ran check Kasset Digital logo dimensions and alpha
+
+Here is the updated `index.html` with:
+1. Your actual [`kasset_digital_logo.png`](file:///Users/rachitlohani/Desktop/Kaset/public/kasset_digital_logo.png) (`685×382`, transparent background) in the header with explicit dimensions to prevent layout shift.
+2. The **Future Releases** section simplified to `"Let me cook."` with no speculative app details.
+
+> [!IMPORTANT]
+> Make sure to upload [`public/kasset_digital_logo.png`](file:///Users/rachitlohani/Desktop/Kaset/public/kasset_digital_logo.png) to the **root** of your `Kasset-Digital/kasset-digital.github.io` repository (with the exact filename `kasset_digital_logo.png`) so the header logo loads cleanly under the strict `img-src 'self' data:` CSP rule. *(Also note: in the hero paragraph you wrote `"Kasset Audio System is an independent software studio..."`—if you meant the studio name `"Kasset Digital"` there, you can swap that phrase back before saving.)*
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
-  <title>Kasset Digital — Independent Audio &amp; Retro Software Lab</title>
+  <title>Kasset Digital — Software Lab</title>
   <meta name="description" content="Kasset Digital builds tactile, offline-first software inspired by classic audio hardware. Featuring Kasset Audio System on Android.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2311161d'/%3E%3Crect x='4' y='7' width='24' height='18' rx='2' fill='none' stroke='%23f59e0b' stroke-width='2'/%3E%3Ccircle cx='11' cy='16' r='3' fill='%232dd4bf'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%232dd4bf'/%3E%3C/svg%3E">
   <style>
@@ -105,9 +117,16 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
       text-decoration: none;
       color: var(--text-primary);
+    }
+
+    .brand-logo {
+      display: block;
+      block-size: 2.35rem;
+      inline-size: auto;
+      filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.2));
     }
 
     .brand-name {
@@ -416,18 +435,12 @@
       flex-shrink: 0;
     }
 
-    /* Future Products Grid */
-    .pipeline-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-      gap: 1.25rem;
-    }
-
+    /* Future Releases */
     .pipeline-card {
       background-color: var(--bg-panel);
       border: 1px dashed var(--border-bright);
       border-radius: 0.45rem;
-      padding: 1.25rem;
+      padding: 1.5rem;
     }
 
     .pipeline-badge {
@@ -444,15 +457,12 @@
       margin-block-end: 0.8rem;
     }
 
-    .pipeline-card h3 {
-      font-size: 1.1rem;
-      margin-block-end: 0.4rem;
-    }
-
-    .pipeline-card p {
+    .cook-phrase {
       margin: 0;
-      font-size: 0.93rem;
-      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
     }
 
     /* Brand Support Strip */
@@ -510,17 +520,17 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link">
-        <svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true">
-          <rect x="1" y="1" width="34" height="24" rx="3" fill="#131922" stroke="#f59e0b" stroke-width="1.75"/>
-          <rect x="6" y="6" width="24" height="10" rx="2" fill="#080b0f" stroke="#3a4a60" stroke-width="1"/>
-          <circle cx="12" cy="11" r="3" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
-          <circle cx="24" cy="11" r="3" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
-          <line x1="15" y1="11" x2="21" y2="11" stroke="#2dd4bf" stroke-width="1.2"/>
-          <polygon points="8,24 10,19 26,19 28,24" fill="#263140"/>
-        </svg>
+        <img
+          src="kasset_digital_logo.png"
+          alt=""
+          class="brand-logo"
+          width="685"
+          height="382"
+          fetchpriority="high"
+        >
         <span>
           <span class="brand-name">Kasset Digital</span>
-          <span class="brand-tag">AUDIO &amp; RETRO SOFTWARE LAB</span>
+          <span class="brand-tag">SOFTWARE LAB</span>
         </span>
       </a>
 
@@ -543,7 +553,7 @@
         </div>
         <h1>Tactile Software, Built Like Vintage Hardware.</h1>
         <p class="hero-copy">
-          Kasset Digital is an independent software studio crafting offline-first tools and audio interfaces inspired by classic 1980s and 1990s hardware—with crisp mechanics, zero clutter, and respect for local ownership.
+          Kasset Audio System is an independent software studio crafting offline-first tools and audio interfaces inspired by classic 1980s and 1990s hardware—with crisp mechanics, zero clutter, and respect for local ownership.
         </p>
         <div class="hero-meta">
           <span>MODEL: KD-STUDIO-01</span>
@@ -579,7 +589,7 @@
               </p>
 
               <ul class="spec-list">
-                <li>FORMAT: MP3 / FLAC / WAV / OPUS</li>
+                <li>FORMAT: MP3 / FLAC / WAV / OPUS and more</li>
                 <li>MODE: 100% OFFLINE PLAYBACK</li>
                 <li>CHASSIS: TAPE / CD / MINIDISC</li>
                 <li>ARCHIVE: ENCRYPTED BACKUP</li>
@@ -637,22 +647,9 @@
           <span class="section-kicker">More Units Coming</span>
         </div>
 
-        <div class="pipeline-grid">
-          <article class="pipeline-card">
-            <span class="pipeline-badge">Unit 02 // Planned</span>
-            <h3>Expanded Deck Hardware &amp; Tools</h3>
-            <p>
-              New standalone utilities and tactile audio companions are currently in early exploration under the Kasset Digital catalog.
-            </p>
-          </article>
-
-          <article class="pipeline-card">
-            <span class="pipeline-badge">Unit 03 // In R&amp;D</span>
-            <h3>Cross-Platform Companion Modules</h3>
-            <p>
-              Continued engineering around offline-first media workflows, theme architecture, and vintage interface craft.
-            </p>
-          </article>
+        <div class="pipeline-card">
+          <span class="pipeline-badge">Status // In Progress</span>
+          <p class="cook-phrase">Let me cook.</p>
         </div>
       </div>
     </section>
@@ -684,3 +681,4 @@
   </footer>
 </body>
 </html>
+```
